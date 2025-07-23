@@ -18,6 +18,7 @@ com\htc\utils\themes\Theme$3.class
 com\htc\utils\themes\ThemeManager.class
 com\htc\utils\themes\Theme$1.class
 com\htc\utils\themes\ThemeFactory.class
+com\htc\services\UpdateQuestionServices.class
 com\htc\utils\themes\Theme.class
 com\htc\pojo\Question$Builder.class
 com\htc\services\CategoryServices.class

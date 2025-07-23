@@ -3,11 +3,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
  */
 package com.htc.demo;
+import com.htc.pojo.Choice;
+import com.htc.services.UpdateQuestionServices;
 import com.htc.pojo.Level;
 import com.htc.pojo.Category;
+import com.htc.pojo.Choice;
+import com.htc.pojo.Question;
 import com.htc.services.BaseServices;
 import com.htc.services.CategoryServices;
 import com.htc.services.LevelServices;
+import com.htc.utils.MyAlert;
 import java.net.URL;
 import java.sql.SQLException;
 import java.util.ResourceBundle;
@@ -15,9 +20,12 @@ import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.RadioButton;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
@@ -30,12 +38,14 @@ import javafx.scene.layout.VBox;
 public class QuestionsController implements Initializable {
     @FXML private ComboBox<Category> cbCates;
     @FXML private ComboBox<Level> cbLevels;
-    @FXML private VBox vboxChoice;
+    @FXML private VBox vboxChoices;
+    @FXML private TextArea txtContent;
+    @FXML private ToggleGroup toggleChoices;
     
     
     private final static BaseServices cateService = new CategoryServices();
     private final static BaseServices levelService = new LevelServices();
-    
+    private final static UpdateQuestionServices uQService = new UpdateQuestionServices();
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         try {
@@ -51,10 +61,33 @@ public class QuestionsController implements Initializable {
         h.getStyleClass().add("Main");
         
         RadioButton rdo = new RadioButton();
+        rdo.setToggleGroup(toggleChoices);
         TextField txt = new TextField();
-        
+        txt.getStyleClass().add("Input");
+        txt.setPromptText("Nội dung lựa chọn.");
         h.getChildren().addAll(rdo, txt);
-        this.vboxChoice.getChildren().add(h);
-        
+        this.vboxChoices.getChildren().add(h);
    }
+    
+    public void handleAddQuestion(ActionEvent event){
+        try {
+            Question.Builder b = new Question.Builder(this.txtContent.getText(),
+                    this.cbCates.getSelectionModel().getSelectedItem(),
+                    this.cbLevels.getSelectionModel().getSelectedItem());
+            for (var c: this.vboxChoices.getChildren()) {
+                HBox h = (HBox) c;
+                
+                b.addChoice(new Choice(((TextField)h.getChildren().get(1)).getText(),
+                            ((RadioButton)h.getChildren().get(0)).isSelected()));
+            }
+            
+            uQService.addQuestion(b.build());
+            
+            MyAlert.getInstance().showMsg("Thêm câu hỏi thành công!");
+        } catch (SQLException ex) {
+            MyAlert.getInstance().showMsg("Thêm câu hỏi thất bị, lý do: " + ex.getMessage(), Alert.AlertType.ERROR);
+        } catch (Exception ex) {
+            MyAlert.getInstance().showMsg("Dữ liệu bị lỗi!", Alert.AlertType.ERROR);
+        }
+    }
 }

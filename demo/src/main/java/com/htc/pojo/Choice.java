@@ -11,12 +11,17 @@ package com.htc.pojo;
 public class Choice {
     private int id;
     private String content;
-    private boolean isCorrect;
+    private boolean correct;
 
-    public Choice(int id, String content, boolean isCorrect) {
+    public Choice(int id, String content, boolean correct) {
         this.id = id;
         this.content = content;
-        this.isCorrect = isCorrect;
+        this.correct = correct;
+    }
+    
+    public Choice(String content, boolean correct) {
+        this.content = content;
+        this.correct = correct;
     }
 
     /**
@@ -48,18 +53,16 @@ public class Choice {
     }
 
     /**
-     * @return the isCorrect
+     * @return the correct
      */
-    public boolean isIsCorrect() {
-        return isCorrect;
+    public boolean isCorrect() {
+        return correct;
     }
 
     /**
-     * @param isCorrect the isCorrect to set
+     * @param correct the correct to set
      */
-    public void setIsCorrect(boolean isCorrect) {
-        this.isCorrect = isCorrect;
+    public void setCorrect(boolean correct) {
+        this.correct = correct;
     }
-    
-    
 }
