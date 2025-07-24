@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.htc.services;
+package com.htc.services.question;
 
 import com.htc.pojo.Question;
 import com.htc.utils.MyConnector;

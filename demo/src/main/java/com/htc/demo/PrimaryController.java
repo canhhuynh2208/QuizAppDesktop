@@ -28,8 +28,8 @@ public class PrimaryController implements Initializable{
         MyStage.getInstance().showScreen("questions.fxml");
     }
     
-    public void handlePractice(ActionEvent event){
-        MyAlert.getInstance().showMsg("Practice coming soon....");
+    public void handlePractice(ActionEvent event) throws IOException{
+        MyStage.getInstance().showScreen("practice.fxml");
     }
     
     public void handleTest(ActionEvent event){

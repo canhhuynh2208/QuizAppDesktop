@@ -6,4 +6,5 @@ module com.htc.demo {
 
     opens com.htc.demo to javafx.fxml;
     exports com.htc.demo;
+    exports com.htc.pojo;
 }
