@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
  */
 package com.htc.demo;
-import com.htc.pojo.Choice;
 import com.htc.services.question.UpdateQuestionServices;
 import com.htc.pojo.Level;
 import com.htc.pojo.Category;
@@ -83,6 +82,7 @@ public class QuestionsController implements Initializable {
         
         RadioButton rdo = new RadioButton();
         rdo.setToggleGroup(toggleChoices);
+        rdo.getStyleClass().add("custom-radio-button");
         TextField txt = new TextField();
         txt.getStyleClass().add("Input");
         txt.setPromptText("Nội dung lựa chọn.");

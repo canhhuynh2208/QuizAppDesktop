@@ -11,38 +11,38 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="789.0" prefWidth="600.0" styleClass="Main" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.htc.demo.QuestionsController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="789.0" prefWidth="600.0" styleClass="Main" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.htc.demo.QuestionsController">
    <children>
       <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="title" text="Quản lí câu hỏi" />
-      <TextArea fx:id="txtContent" prefHeight="69.0" prefWidth="580.0" promptText="Ngập nội dung câu hỏi....." />
+      <TextArea fx:id="txtContent" prefHeight="69.0" prefWidth="580.0" promptText="Ngập nội dung câu hỏi....." styleClass="question-area" />
       <HBox prefHeight="50.0" prefWidth="580.0" styleClass="Main">
          <children>
-            <ComboBox fx:id="cbCates" prefWidth="150.0" promptText="Danh mục" />
-            <ComboBox fx:id="cbLevels" prefWidth="150.0" promptText="Mức độ khó" />
+            <ComboBox fx:id="cbCates" prefHeight="51.0" prefWidth="207.0" promptText="Danh mục" styleClass="custom-button" />
+            <ComboBox fx:id="cbLevels" prefHeight="51.0" prefWidth="207.0" promptText="Mức độ khó" styleClass="custom-button" />
          </children>
       </HBox>
       <VBox fx:id="vboxChoices" prefHeight="158.0" prefWidth="578.0" styleClass="Main">
          <children>
             <HBox prefHeight="42.0" prefWidth="561.0" styleClass="Main">
                <children>
-                  <RadioButton mnemonicParsing="false">
+                  <RadioButton mnemonicParsing="false" styleClass="custom-radio-button">
                      <toggleGroup>
                         <ToggleGroup fx:id="toggleChoices" />
                      </toggleGroup></RadioButton>
-                  <TextField />
+                  <TextField promptText=" Nhập nội dung lựa chọn" />
                </children>
             </HBox>
             <HBox prefHeight="50.0" prefWidth="561.0" styleClass="Main">
                <children>
-                   <RadioButton mnemonicParsing="false" toggleGroup="$toggleChoices" />
-                  <TextField />
+                   <RadioButton mnemonicParsing="false" styleClass="custom-radio-button" toggleGroup="$toggleChoices" />
+                  <TextField promptText=" Nhập nội dung lựa chọn" />
                </children>
             </HBox>
          </children>
       </VBox>
-      <Button mnemonicParsing="false" onAction="#addChoice" styleClass="Button" text="Thêm đáp án" />
-      <Button mnemonicParsing="false" onAction="#handleAddQuestion" styleClass="Button" text="Thêm câu hỏi" />
+      <Button mnemonicParsing="false" onAction="#addChoice" prefHeight="55.0" prefWidth="140.0" styleClass="custom-button" text="Thêm đáp án" />
+      <Button mnemonicParsing="false" onAction="#handleAddQuestion" prefHeight="55.0" prefWidth="140.0" styleClass="custom-button" text="Thêm câu hỏi" />
       <TextField fx:id="txtSeatch" promptText="Nhập nội dung tìm kiếm" />
-      <TableView fx:id="tbQuestions" prefHeight="210.0" prefWidth="580.0" />
+      <TableView fx:id="tbQuestions" prefHeight="210.0" prefWidth="580.0" styleClass="data-table" />
    </children>
 </VBox>

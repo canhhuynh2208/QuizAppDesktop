@@ -6,7 +6,6 @@ package com.htc.demo;
 
 import com.htc.pojo.Question;
 import com.htc.services.BaseServices;
-import com.htc.services.question.ChoiceServices;
 import com.htc.services.question.LimitQuestionServiceDecorator;
 import java.net.URL;
 import java.sql.SQLException;
@@ -55,12 +54,12 @@ public class PracticeController implements Initializable {
     private void loadQuestion(){
         Question q = this.questions.get(position);
         this.txtContent.setText(q.getContent());
-        this.txtContent.setStyle("-fx-fill: white");
+        this.txtContent.getStyleClass().add("text");
         ToggleGroup tg = new ToggleGroup();
         this.vboxChoices.getChildren().clear();
         for(var c : q.getChoices()){
             RadioButton rdo = new RadioButton(c.getContent());
-            rdo.setStyle("-fx-text-fill: white");
+            rdo.getStyleClass().add("custom-radio-button");
             rdo.setToggleGroup(tg);
             
             this.vboxChoices.getChildren().add(rdo);
@@ -76,11 +75,11 @@ public class PracticeController implements Initializable {
                 if(r.isSelected())
                 {
                     this.txtResult.setText("Chính xác");
-                    this.txtResult.setStyle("-fx-fill: blue");
+                    this.txtResult.setStyle("-fx-fill: #3CB371");
                 }
                 else{
                     this.txtResult.setText("Ngu như bò");
-                    this.txtResult.setStyle("-fx-fill: red");
+                    this.txtResult.setStyle("-fx-fill: #DC143C");
                 }
                 
             }

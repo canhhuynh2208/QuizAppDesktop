@@ -5,14 +5,14 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="467.0" prefWidth="415.0" styleClass="Main" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.htc.demo.PrimaryController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="467.0" prefWidth="415.0" styleClass="Main" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.htc.demo.PrimaryController">
    <children>
       <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="title" text="QUIZ APP" />
-      <Button mnemonicParsing="false" onAction="#handleQuestionManagement" styleClass="Button" stylesheets="@styles.css" text="Quản lý câu hỏi" />
-      <Button layoutX="284.0" layoutY="93.0" mnemonicParsing="false" onAction="#handleTest" styleClass="Button" text="Thi" />
-      <Button layoutX="284.0" layoutY="118.0" mnemonicParsing="false" onAction="#handlePractice" styleClass="Button" text="Luyện Tập" />
-      <Button layoutX="284.0" layoutY="143.0" mnemonicParsing="false" onAction="#handleSignUp" styleClass="Button" text="Đăng ký" />
-      <Button layoutX="284.0" layoutY="168.0" mnemonicParsing="false" onAction="#handleSignIn" styleClass="Button" text="Đăng nhập" />
-      <ComboBox fx:id="cbthemes" onAction="#handleChangeThemes" prefHeight="25.0" prefWidth="204.0" promptText="THEME" styleClass="Button" />
+      <Button mnemonicParsing="false" onAction="#handleQuestionManagement" prefHeight="42.0" prefWidth="199.0" styleClass="custom-button" text="Quản lý câu hỏi" />
+      <Button layoutX="284.0" layoutY="93.0" mnemonicParsing="false" onAction="#handleTest" prefHeight="42.0" prefWidth="200.0" styleClass="custom-button" text="Thi" />
+      <Button layoutX="284.0" layoutY="118.0" mnemonicParsing="false" onAction="#handlePractice" prefHeight="42.0" prefWidth="200.0" styleClass="custom-button" text="Luyện Tập" />
+      <Button layoutX="284.0" layoutY="143.0" mnemonicParsing="false" onAction="#handleSignUp" prefHeight="42.0" prefWidth="204.0" styleClass="custom-button" text="Đăng ký" />
+      <Button layoutX="284.0" layoutY="168.0" mnemonicParsing="false" onAction="#handleSignIn" prefHeight="42.0" prefWidth="206.0" styleClass="custom-button" text="Đăng nhập" />
+      <ComboBox fx:id="cbthemes" onAction="#handleChangeThemes" prefHeight="25.0" prefWidth="204.0" promptText="THEME" styleClass="custom-button" />
    </children>
 </VBox>
