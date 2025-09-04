@@ -1,3 +1,4 @@
+com\htc\utils\MyConfigs.class
 com\htc\utils\themes\DefaultThemeFactory.class
 com\htc\services\question\KeywordQuestionServiceDecorator.class
 com\htc\utils\themes\Theme$2.class
@@ -17,9 +18,13 @@ com\htc\services\LevelServices.class
 com\htc\demo\PrimaryController.class
 com\htc\pojo\Choice.class
 com\htc\demo\QuestionsController.class
+com\htc\services\question\CategoryQuestionServiceDecorator.class
+com\htc\services\question\BaseQuestionServices.class
+com\htc\services\question\LevelQuestionServiceDecorator.class
 com\htc\pojo\Question.class
 com\htc\utils\themes\Theme$3.class
 com\htc\utils\themes\ThemeManager.class
+com\htc\services\question\QuestionDecorator.class
 com\htc\utils\themes\Theme$1.class
 com\htc\services\question\LimitQuestionServiceDecorator.class
 com\htc\utils\themes\ThemeFactory.class

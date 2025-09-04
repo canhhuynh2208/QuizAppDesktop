@@ -18,21 +18,13 @@ import java.util.List;
  *
  * @author admin
  */
-public class QuestionServices extends BaseServices<Question>{
+public class QuestionServices extends BaseQuestionServices{
 
     @Override
-    public PreparedStatement getStm(Connection conn) throws SQLException {
-        return conn.prepareCall("SELECT * FROM question");
+    public String getSQL(List<Object> params) {
+        return "select * from question where 1=1";
     }
 
-    @Override
-    public List<Question> getResults(ResultSet rs) throws SQLException {
-        List<Question> questions = new ArrayList<>();
-        while (rs.next()) {
-            Question q = new Question.Builder(rs.getInt("id"), rs.getString("content")).build();
-            questions.add(q);
-        }
-        return questions; 
-    }
+    
     
 }

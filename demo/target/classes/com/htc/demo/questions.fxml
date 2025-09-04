@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="789.0" prefWidth="600.0" styleClass="Main" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.htc.demo.QuestionsController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="789.0" prefWidth="600.0" styleClass="Main" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.htc.demo.QuestionsController">
    <children>
       <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="title" text="Quản lí câu hỏi" />
       <TextArea fx:id="txtContent" prefHeight="69.0" prefWidth="580.0" promptText="Ngập nội dung câu hỏi....." styleClass="question-area" />
@@ -42,7 +42,13 @@
       </VBox>
       <Button mnemonicParsing="false" onAction="#addChoice" prefHeight="55.0" prefWidth="140.0" styleClass="custom-button" text="Thêm đáp án" />
       <Button mnemonicParsing="false" onAction="#handleAddQuestion" prefHeight="55.0" prefWidth="140.0" styleClass="custom-button" text="Thêm câu hỏi" />
-      <TextField fx:id="txtSeatch" promptText="Nhập nội dung tìm kiếm" />
+      <HBox styleClass="Main">
+         <children>
+            <TextField fx:id="txtSeatch" promptText="Nhập nội dung tìm kiếm" />
+            <ComboBox fx:id="cbSearchCates" prefWidth="150.0" promptText="Danh mục" />
+            <ComboBox fx:id="cbSearchLevels" prefWidth="150.0" promptText="Mức độ khó" />
+         </children>
+      </HBox>
       <TableView fx:id="tbQuestions" prefHeight="210.0" prefWidth="580.0" styleClass="data-table" />
    </children>
 </VBox>

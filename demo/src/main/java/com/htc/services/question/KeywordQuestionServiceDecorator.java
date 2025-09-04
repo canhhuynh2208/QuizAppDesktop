@@ -7,23 +7,27 @@ package com.htc.services.question;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.util.List;
 
 /**
  *
  * @author admin
  */
-public class KeywordQuestionServiceDecorator extends QuestionServices{
+public class KeywordQuestionServiceDecorator extends QuestionDecorator{
     private String kw;
 
-    public KeywordQuestionServiceDecorator(String kw) {
+    public KeywordQuestionServiceDecorator(BaseQuestionServices decorator, String kw) {
+        super(decorator);
         this.kw = kw;
     }
 
     @Override
-    public PreparedStatement getStm(Connection conn) throws SQLException {
-        PreparedStatement stm = conn.prepareCall("SELECT * FROM question WHERE content like concat('%', ?, '%')");
-        stm.setString(1, kw);
-        return stm;
+    public String getSQL(List<Object> params) {
+        String sql = this.decorator.getSQL(params) + " and content like concat('%', ?, '%')";
+        params.add(kw);
+        return sql;
     }
+    
+    
     
 }

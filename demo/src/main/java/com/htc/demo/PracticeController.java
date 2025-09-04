@@ -4,16 +4,25 @@
  */
 package com.htc.demo;
 
+import com.htc.pojo.Category;
+import com.htc.pojo.Level;
 import com.htc.pojo.Question;
 import com.htc.services.BaseServices;
+import com.htc.services.question.BaseQuestionServices;
+import com.htc.services.question.CategoryQuestionServiceDecorator;
+import com.htc.services.question.LevelQuestionServiceDecorator;
 import com.htc.services.question.LimitQuestionServiceDecorator;
+import com.htc.utils.MyConfigs;
 import java.net.URL;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.logging.Logger;
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
@@ -30,6 +39,8 @@ public class PracticeController implements Initializable {
     @FXML Text txtContent;
     @FXML Text txtResult;
     @FXML VBox vboxChoices;
+    @FXML private ComboBox<Category> cbCates;
+    @FXML private ComboBox<Level> cbLevels;
     /**
      * Initializes the controller class.
      */
@@ -38,14 +49,29 @@ public class PracticeController implements Initializable {
     private List<Question> questions;
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        try {
+            this.cbCates.setItems(FXCollections.observableList(MyConfigs.cateService.list()));
+            this.cbLevels.setItems(FXCollections.observableList(MyConfigs.levelService.list()));
+        } catch (SQLException ex) {
+            Logger.getLogger(PracticeController.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+            
     }    
     
     
     public void handleStart(ActionEvent event) throws SQLException{
         int num = Integer.parseInt(this.txtNum.getText());
         
-        BaseServices lQuestions = new LimitQuestionServiceDecorator(num);
+        BaseQuestionServices lQuestions = MyConfigs.quesService;
+        
+        Category c = this.cbCates.getSelectionModel().getSelectedItem();
+        if(c != null)
+            lQuestions = new CategoryQuestionServiceDecorator(lQuestions, c.getId());
+        Level l = this.cbLevels.getSelectionModel().getSelectedItem();
+        if(c != null)
+            lQuestions = new LevelQuestionServiceDecorator(lQuestions, l.getId());
+        
+        lQuestions = new LimitQuestionServiceDecorator(lQuestions, num);
         this.questions = lQuestions.list();
         position = 0;
         loadQuestion();
@@ -95,7 +121,7 @@ public class PracticeController implements Initializable {
     }
     
     public void handlePrev(ActionEvent event){
-        if(this.position >= 0){
+        if(this.position > 0){
             this.txtContent.setText("");
             this.position--;
             this.loadQuestion();

@@ -7,6 +7,7 @@ package com.htc.services.question;
 import com.htc.pojo.Question;
 import com.htc.utils.MyConnector;
 import com.htc.pojo.Question;
+import com.htc.services.BaseServices;
 import com.htc.utils.MyConnector;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -50,5 +51,14 @@ public class UpdateQuestionServices {
             conn.commit();
         } else
             conn.rollback();
+    }
+    
+     public boolean deleteQuestion(int questionId) throws SQLException {
+        Connection conn = MyConnector.getInstance().connect();
+        
+        PreparedStatement stm = conn.prepareCall("DELETE FROM question WHERE id=?");
+        stm.setInt(1, questionId);
+        
+        return stm.executeUpdate() > 0;
     }
 }
