@@ -8,7 +8,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
 */
 
 .Main{
-    -fx-background-color: light;
+    -fx-background-color: lightgray;
     -fx-padding: 10;
     -fx-alignment: TOP_CENTER;
     -fx-spacing: 20;

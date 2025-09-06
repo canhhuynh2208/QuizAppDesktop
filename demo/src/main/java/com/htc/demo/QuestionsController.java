@@ -10,15 +10,22 @@ import com.htc.pojo.Choice;
 import com.htc.pojo.Question;
 import com.htc.services.BaseServices;
 import com.htc.services.CategoryServices;
+import com.htc.services.FlyweightFactory;
 import com.htc.services.LevelServices;
 import com.htc.services.question.CategoryQuestionServiceDecorator;
 import com.htc.services.question.KeywordQuestionServiceDecorator;
 import com.htc.services.question.LevelQuestionServiceDecorator;
 import com.htc.services.question.QuestionServices;
+import com.htc.services.question.filter.CategoryFilter;
+import com.htc.services.question.filter.KeywordFilter;
+import com.htc.services.question.filter.LevelFilter;
+import com.htc.services.question.filter.QuestionFilterStrategy;
 import com.htc.utils.MyAlert;
 import com.htc.utils.MyConfigs;
 import java.net.URL;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.logging.Logger;
@@ -56,48 +63,80 @@ public class QuestionsController implements Initializable {
     @FXML private TextArea txtContent;
     @FXML private ToggleGroup toggleChoices;
     @FXML private TableView<Question> tbQuestions;
-    @FXML private TextField txtSeatch;
+    @FXML private TextField txtSearch;
     
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         try {
-            this.cbCates.setItems(FXCollections.observableList(MyConfigs.cateService.list()));
-            this.cbSearchCates.setItems(FXCollections.observableList(MyConfigs.cateService.list()));
-            this.cbLevels.setItems(FXCollections.observableList(MyConfigs.levelService.list()));
-            this.cbSearchLevels.setItems(FXCollections.observableList(MyConfigs.levelService.list()));
+            this.cbCates.setItems(FXCollections.observableList(FlyweightFactory.getData(MyConfigs.cateService, "categories")));
+            this.cbSearchCates.setItems(FXCollections.observableList(FlyweightFactory.getData(MyConfigs.cateService, "categories")));
+            this.cbLevels.setItems(FXCollections.observableList(FlyweightFactory.getData(MyConfigs.levelService, "levels")));
+            this.cbSearchLevels.setItems(FXCollections.observableList(FlyweightFactory.getData(MyConfigs.levelService, "levels")));
             this.loadColumns();
-            this.tbQuestions.setItems(FXCollections.observableList(MyConfigs.quesService.list()));
+            this.tbQuestions.setItems(FXCollections.observableList(FlyweightFactory.getData(MyConfigs.quesService, "questions")));
         } catch (SQLException ex) {
              System.err.println(ex.getMessage());
         }
         
-        this.txtSeatch.textProperty().addListener(p -> {
-            BaseServices s = new KeywordQuestionServiceDecorator(MyConfigs.quesService, this.txtSeatch.getText());
-            try {
-                this.tbQuestions.setItems(FXCollections.observableList(s.list()));
-            } catch (SQLException ex) {
-                Logger.getLogger(QuestionsController.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-            }
-        });
+        // Gắn listener cho tất cả các control, tất cả đều gọi cùng một hàm
+        txtSearch.textProperty().addListener(p -> loadQuestion());
+        cbSearchCates.getSelectionModel().selectedItemProperty().addListener(p -> loadQuestion());
+        cbSearchLevels.getSelectionModel().selectedItemProperty().addListener(p -> loadQuestion());
+
+        // Tải dữ liệu lần đầu
+        loadQuestion();
         
-        this.cbSearchCates.getSelectionModel().selectedItemProperty().addListener(p ->{
-            BaseServices s = new CategoryQuestionServiceDecorator(MyConfigs.quesService, this.cbSearchCates.getSelectionModel().getSelectedItem().getId());
-            try {
-                this.tbQuestions.setItems(FXCollections.observableList(s.list()));
-            } catch (SQLException ex) {
-                Logger.getLogger(QuestionsController.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-            }
-        });
-        
-        this.cbSearchLevels.getSelectionModel().selectedItemProperty().addListener(p ->{
-            BaseServices s = new LevelQuestionServiceDecorator(MyConfigs.quesService, this.cbSearchLevels.getSelectionModel().getSelectedItem().getId());
-            try {
-                this.tbQuestions.setItems(FXCollections.observableList(s.list()));
-            } catch (SQLException ex) {
-                Logger.getLogger(QuestionsController.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-            }
-        });
+//        this.txtSearch.textProperty().addListener(p -> {
+//            BaseServices s = new KeywordQuestionServiceDecorator(MyConfigs.quesService, this.txtSeatch.getText());
+//            try {
+//                this.tbQuestions.setItems(FXCollections.observableList(s.list()));
+//            } catch (SQLException ex) {
+//                Logger.getLogger(QuestionsController.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+//            }
+//        });
+//        
+//        this.cbSearchCates.getSelectionModel().selectedItemProperty().addListener(p ->{
+//            BaseServices s = new CategoryQuestionServiceDecorator(MyConfigs.quesService, this.cbSearchCates.getSelectionModel().getSelectedItem().getId());
+//            try {
+//                this.tbQuestions.setItems(FXCollections.observableList(s.list()));
+//            } catch (SQLException ex) {
+//                Logger.getLogger(QuestionsController.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+//            }
+//        });
+//        
+//        this.cbSearchLevels.getSelectionModel().selectedItemProperty().addListener(p ->{
+//            BaseServices s = new LevelQuestionServiceDecorator(MyConfigs.quesService, this.cbSearchLevels.getSelectionModel().getSelectedItem().getId());
+//            try {
+//                this.tbQuestions.setItems(FXCollections.observableList(s.list()));
+//            } catch (SQLException ex) {
+//                Logger.getLogger(QuestionsController.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+//            }
+//        });
+    }
+    
+    public void loadQuestion(){
+        try{
+            List<QuestionFilterStrategy> filters = new ArrayList<>();
+
+            String keyword = this.txtSearch.getText();
+            if(!keyword.equals(""))
+                filters.add(new KeywordFilter(keyword));
+
+            Category c = this.cbSearchCates.getSelectionModel().getSelectedItem();
+            if(c != null)
+                filters.add(new CategoryFilter(c.getId()));
+
+            Level l = this.cbSearchLevels.getSelectionModel().getSelectedItem();
+            if(l != null)
+                filters.add(new LevelFilter(l.getId()));
+
+            QuestionServices q = new QuestionServices(filters);
+            this.tbQuestions.setItems(FXCollections.observableList(q.list()));
+        }catch(SQLException ex) {
+        // Xử lý ngoại lệ cũng được viết MỘT LẦN ở đây
+            MyAlert.getInstance().showMsg("Lỗi tải dữ liệu: " + ex.getMessage(), Alert.AlertType.ERROR);
+        }
     }
     
     public void addChoice(ActionEvent event){

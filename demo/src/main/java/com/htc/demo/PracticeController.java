@@ -8,6 +8,7 @@ import com.htc.pojo.Category;
 import com.htc.pojo.Level;
 import com.htc.pojo.Question;
 import com.htc.services.BaseServices;
+import com.htc.services.FlyweightFactory;
 import com.htc.services.question.BaseQuestionServices;
 import com.htc.services.question.CategoryQuestionServiceDecorator;
 import com.htc.services.question.LevelQuestionServiceDecorator;
@@ -50,8 +51,8 @@ public class PracticeController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         try {
-            this.cbCates.setItems(FXCollections.observableList(MyConfigs.cateService.list()));
-            this.cbLevels.setItems(FXCollections.observableList(MyConfigs.levelService.list()));
+            this.cbCates.setItems(FXCollections.observableList(FlyweightFactory.getData(MyConfigs.cateService, "categories")));
+            this.cbLevels.setItems(FXCollections.observableList(FlyweightFactory.getData(MyConfigs.levelService, "levels")));
         } catch (SQLException ex) {
             Logger.getLogger(PracticeController.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
@@ -68,7 +69,7 @@ public class PracticeController implements Initializable {
         if(c != null)
             lQuestions = new CategoryQuestionServiceDecorator(lQuestions, c.getId());
         Level l = this.cbLevels.getSelectionModel().getSelectedItem();
-        if(c != null)
+        if(l != null)
             lQuestions = new LevelQuestionServiceDecorator(lQuestions, l.getId());
         
         lQuestions = new LimitQuestionServiceDecorator(lQuestions, num);
