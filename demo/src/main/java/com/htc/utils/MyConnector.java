@@ -26,7 +26,7 @@ public class MyConnector {
     }
     
     private MyConnector() throws SQLException{
-        this.conn = DriverManager.getConnection("jdbc:mysql://localhost/quizdb", "root", "123456");
+        this.conn = DriverManager.getConnection("jdbc:mysql://localhost/quizdb", "root", "root");
     }
     
     public static MyConnector getInstance() throws SQLException{

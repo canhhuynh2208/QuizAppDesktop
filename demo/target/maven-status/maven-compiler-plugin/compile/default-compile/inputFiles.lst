@@ -1,6 +1,8 @@
+D:\quizapp\demo\src\main\java\com\htc\services\exam\ExamStrategy.java
 D:\quizapp\demo\src\main\java\com\htc\services\question\filter\CategoryFilter.java
 D:\quizapp\demo\src\main\java\com\htc\services\question\filter\KeywordFilter.java
 D:\quizapp\demo\src\main\java\com\htc\utils\MyConfigs.java
+D:\quizapp\demo\src\main\java\com\htc\demo\ExamController.java
 D:\quizapp\demo\src\main\java\com\htc\services\LevelServices.java
 D:\quizapp\demo\src\main\java\com\htc\services\question\filter\LevelFilter.java
 D:\quizapp\demo\src\main\java\com\htc\utils\MyAlert.java
@@ -8,6 +10,7 @@ D:\quizapp\demo\src\main\java\com\htc\utils\themes\DefaultThemeFactory.java
 D:\quizapp\demo\src\main\java\com\htc\utils\themes\DarkThemeFactory.java
 D:\quizapp\demo\src\main\java\module-info.java
 D:\quizapp\demo\src\main\java\com\htc\utils\MyConnector.java
+D:\quizapp\demo\src\main\java\com\htc\pojo\Exam.java
 D:\quizapp\demo\src\main\java\com\htc\demo\PrimaryController.java
 D:\quizapp\demo\src\main\java\com\htc\services\FlyweightFactory.java
 D:\quizapp\demo\src\main\java\com\htc\services\question\KeywordQuestionServiceDecorator.java
@@ -17,8 +20,10 @@ D:\quizapp\demo\src\main\java\com\htc\demo\App.java
 D:\quizapp\demo\src\main\java\com\htc\utils\MyStage.java
 D:\quizapp\demo\src\main\java\com\htc\services\question\filter\QuestionFilterStrategy.java
 D:\quizapp\demo\src\main\java\com\htc\services\BaseServices.java
+D:\quizapp\demo\src\main\java\com\htc\services\exam\SpecificStrategy.java
 D:\quizapp\demo\src\main\java\com\htc\demo\SecondaryController.java
 D:\quizapp\demo\src\main\java\com\htc\pojo\Category.java
+D:\quizapp\demo\src\main\java\com\htc\services\exam\FixedStrategy.java
 D:\quizapp\demo\src\main\java\com\htc\services\question\LimitQuestionServiceDecorator.java
 D:\quizapp\demo\src\main\java\com\htc\services\CategoryServices.java
 D:\quizapp\demo\src\main\java\com\htc\utils\themes\LightThemeFactory.java
@@ -35,3 +40,4 @@ D:\quizapp\demo\src\main\java\com\htc\pojo\Question.java
 D:\quizapp\demo\src\main\java\com\htc\services\question\QuestionDecorator.java
 D:\quizapp\demo\src\main\java\com\htc\services\question\UpdateQuestionServices.java
 D:\quizapp\demo\src\main\java\com\htc\utils\themes\ThemeFactory.java
+D:\quizapp\demo\src\main\java\com\htc\services\exam\ExamTypes.java

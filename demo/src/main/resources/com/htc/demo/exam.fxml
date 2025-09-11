@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="552.0" prefWidth="600.0" styleClass="Main" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.htc.demo.ExamController">
+   <children>
+      <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="title" text="Bài Thi" />
+      <HBox prefHeight="37.0" prefWidth="600.0" styleClass="Main">
+         <children>
+            <ComboBox fx:id="cbTypes" prefHeight="50.0" prefWidth="180.0" promptText="Chiến lược" styleClass="custom-button" />
+            <TextField fx:id="txtNum" prefHeight="51.0" styleClass="question-area" />
+            <Button mnemonicParsing="false" onAction="#handleStart" prefHeight="48.0" prefWidth="109.0" styleClass="custom-button" text="Bắt đầu thi" />
+         </children>
+      </HBox>
+      <ListView fx:id="lvQues" prefHeight="298.0" prefWidth="580.0" />
+      <HBox prefHeight="100.0" prefWidth="200.0" styleClass="Main">
+         <children>
+            <Button mnemonicParsing="false" onAction="#handleMark" styleClass="custom-button" text="Chấm bài" />
+            <Button mnemonicParsing="false" styleClass="custom-button" text="Lưu bài thi" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

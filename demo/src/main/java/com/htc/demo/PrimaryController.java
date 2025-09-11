@@ -32,8 +32,8 @@ public class PrimaryController implements Initializable{
         MyStage.getInstance().showScreen("practice.fxml");
     }
     
-    public void handleTest(ActionEvent event){
-        MyAlert.getInstance().showMsg("Test is coming soon....");
+    public void handleTest(ActionEvent event) throws IOException{ 
+        MyStage.getInstance().showScreen("exam.fxml");
     }
     public void handleSignUp(ActionEvent event){
         MyAlert.getInstance().showMsg("Sign up is coming soon....");
